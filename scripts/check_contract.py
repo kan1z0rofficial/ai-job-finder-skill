@@ -149,6 +149,7 @@ def main() -> int:
     check("упомянут format_results.py", "format_results.py" in skill)
     check("упомянут hh_api.py", "hh_api.py" in skill)
     check("упомянут salary_report.py", "salary_report.py" in skill)
+    check("упомянут OpenCode", "opencode" in lowered)
 
     print("\nSKILL.en.md")
     skill_en = read("SKILL.en.md")
@@ -171,6 +172,9 @@ def main() -> int:
     check("LinkedIn упомянут", "linkedin" in lowered_en)
     check("Indeed упомянут", "indeed" in lowered_en)
     check("ссылка на sources-intl.md", "references/sources-intl.md" in skill_en)
+    check("упомянут hh_url.py", "hh_url.py" in skill_en)
+    check("упомянут hh_api.py", "hh_api.py" in skill_en)
+    check("упомянут OpenCode", "opencode" in lowered_en)
 
     print("\nINSTALL.md")
     install = read("INSTALL.md")
@@ -179,6 +183,11 @@ def main() -> int:
     check("нет опечатки skillh", "skillh" not in install_lower)
     check("описан плагин Claude Code", "plugin marketplace add" in install)
     check("описан Windows", "powershell" in install_lower)
+    check("описан OpenCode", "opencode" in install_lower)
+    check(
+        "путь OpenCode указан верно",
+        "opencode/skills/ai-job-finder-skill" in install_lower,
+    )
 
     print("\nREADME")
     readme = read("README.md")
@@ -190,6 +199,8 @@ def main() -> int:
     check("описан JSON/CSV", "references/output.md" in readme and "format_results.py" in readme)
     check("описана английская версия", "SKILL.en.md" in readme)
     check("README.en описывает английский скилл", "SKILL.en.md" in read("README.en.md"))
+    check("README упоминает OpenCode", "opencode" in readme_lower)
+    check("README.en упоминает OpenCode", "opencode" in read("README.en.md").casefold())
 
     print("\nВнутренние ссылки")
     for relative in MARKDOWN_FILES:
@@ -214,6 +225,23 @@ def main() -> int:
         f"[{plugin.get('version')}]" in changelog,
     )
     check("source плагина указывает на корень", entry.get("source") == "./")
+
+    version = plugin.get("version", "")
+    hh_url_source = read("scripts/hh_url.py")
+    version_match = re.search(r'^VERSION = "([^"]+)"', hh_url_source, re.M)
+    check(
+        "VERSION в hh_url.py совпадает с версией плагина",
+        version_match is not None and version_match.group(1) == version,
+        version_match.group(1) if version_match else "нет",
+    )
+    check(
+        "hh_api.py использует User-Agent из hh_url.py",
+        "USER_AGENT = hh_url.USER_AGENT" in read("scripts/hh_api.py"),
+    )
+    check(
+        f"User-Agent {version} описан в sources.md",
+        f"ai-job-finder-skill/{version}" in read("references/sources.md"),
+    )
 
     print("\nEvals")
     case_list = cases.get("cases") or []

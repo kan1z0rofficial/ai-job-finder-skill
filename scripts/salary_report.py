@@ -28,6 +28,10 @@ import format_results  # noqa: E402
 
 EXPERIENCE_ORDER = ["none", "1-3", "3-6", "6+"]
 FORMAT_ORDER = ["office", "remote", "hybrid", "fly-in-fly-out", "shift", "flexible"]
+MIN_RELIABLE_SAMPLE = 10
+SMALL_SAMPLE_WARNING = (
+    "Выборка меньше 10 вакансий с зарплатой: медиана и процентили ненадёжны."
+)
 
 EXPERIENCE_LABELS = {
     "none": "без опыта",
@@ -210,6 +214,8 @@ def build_report(
             "label": period_label(filtered, date_from, date_to),
         },
         "currency": code,
+        "min_reliable_sample": MIN_RELIABLE_SAMPLE,
+        "small_sample": overall["with_salary"] < MIN_RELIABLE_SAMPLE,
         "skipped_no_date": skipped_no_date,
         "skipped_other_currency": other_currency,
         "overall": overall,
@@ -286,6 +292,8 @@ def to_markdown(report: dict) -> str:
         "",
         "> Медиана считается по серединам вилок. Вакансии без зарплаты в расчёт не входят.",
     ]
+    if report.get("small_sample"):
+        lines += ["", f"> {SMALL_SAMPLE_WARNING}"]
     return "\n".join(lines)
 
 

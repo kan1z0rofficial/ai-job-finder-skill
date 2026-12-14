@@ -135,6 +135,29 @@ def format_money(value: int) -> str:
     return f"{value:,}".replace(",", " ")
 
 
+def currencies_with_salary(vacancies: list[dict]) -> set[str]:
+    """Валюты вакансий, у которых указана зарплата."""
+    return {
+        vacancy.get("currency") or "RUR"
+        for vacancy in vacancies
+        if salary_midpoint(vacancy) is not None
+    }
+
+
+def dominant_currency(vacancies: list[dict]) -> str:
+    """Самая частая валюта в выборке; при равенстве — первая встреченная."""
+    counts: dict[str, int] = {}
+    for vacancy in vacancies:
+        if salary_midpoint(vacancy) is None:
+            continue
+        code = vacancy.get("currency") or "RUR"
+        counts[code] = counts.get(code, 0) + 1
+    if not counts:
+        return "RUR"
+    best = max(counts.values())
+    return next(code for code, count in counts.items() if count == best)
+
+
 def salary_cell(vacancy: dict) -> str:
     low = vacancy.get("salary_from")
     high = vacancy.get("salary_to")
@@ -193,7 +216,14 @@ def to_markdown(vacancies: list[dict], summary: dict, query: dict | None = None)
     lines.append("")
     total = f"Итог: найдено {summary['found']}"
     if summary.get("median_salary"):
-        total += f", медиана — {format_money(summary['median_salary'])} ₽"
+        currencies = currencies_with_salary(vacancies)
+        if len(currencies) == 1:
+            symbol = CURRENCY_SYMBOLS.get(dominant_currency(vacancies), "")
+            total += f", медиана — {format_money(summary['median_salary'])} {symbol}".rstrip()
+        elif len(currencies) > 1:
+            total += ", медиана не рассчитана: валюты смешаны"
+        else:
+            total += f", медиана — {format_money(summary['median_salary'])} ₽"
     search_date = (query or {}).get("date") or date.today().isoformat()
     total += f", дата поиска {search_date}."
     lines.append(total)

@@ -2,6 +2,17 @@
 
 Формат: [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии по [SemVer](https://semver.org/lang/ru/).
 
+## [Unreleased]
+
+### Исправлено
+
+- `scripts/format_results.py`: итог Markdown показывает символ валюты из вакансий вместо фиксированного ₽; при смешанных валютах медиана не выводится.
+- `tests/test_format_results.py`: тесты на USD, KZT и смешанные валюты в итоге.
+- `scripts/hh_url.py`, `scripts/hh_api.py`: `flexible` больше не превращается в `hybrid`; для гибрида фильтр `schedule` не передаётся; User-Agent берётся из одной версии (1.4.0).
+- `scripts/salary_report.py`: предупреждение о выборке меньше 10 вакансий с зарплатой в Markdown и поле `small_sample` в JSON-отчёте.
+- `INSTALL.md`, `README.md`, `README.en.md`, `SKILL.md`, `SKILL.en.md`: установка в OpenCode; английская версия упоминает `hh_url.py` и `hh_api.py`.
+- `scripts/check_contract.py`: проверки установки в OpenCode, паритета RU/EN и версии в User-Agent.
+
 ## [1.4.0] — 2026-11-10
 
 ### Добавлено

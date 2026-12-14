@@ -43,6 +43,12 @@ class BuildParamsTest(unittest.TestCase):
         params = hh_api.build_params(text="водитель", area="68", exclude=["продажи"])
         self.assertIn("NOT продажи", params["text"])
 
+    def test_flexible_and_hybrid_filters(self):
+        flexible = hh_api.build_params(text="x", area="1", schedule="flexible")
+        self.assertEqual(flexible["schedule"], "flexible")
+        hybrid = hh_api.build_params(text="x", area="1", schedule="hybrid")
+        self.assertNotIn("schedule", hybrid)
+
     def test_validation(self):
         with self.assertRaises(ValueError):
             hh_api.build_params(text=" ", area="1")
@@ -73,6 +79,11 @@ class NormalizeTest(unittest.TestCase):
         self.assertIsNone(vacancy["salary_from"])
         self.assertIsNone(vacancy["work_format"])
         self.assertIsNone(vacancy["experience"])
+
+    def test_flexible_schedule_maps_to_flexible(self):
+        item = {**ITEM, "schedule": {"id": "flexible"}}
+        vacancy = hh_api.normalize_item(item)
+        self.assertEqual(vacancy["work_format"], "flexible")
 
 
 class SearchTest(unittest.TestCase):
@@ -126,6 +137,20 @@ class SearchTest(unittest.TestCase):
             delay=0,
         )
         self.assertEqual(result["query"]["work_format"], "remote")
+
+    def test_query_flexible_work_format(self):
+        def fake(params, token=None, timeout=30):
+            return {"found": 1, "pages": 1, "items": [ITEM]}
+
+        result = hh_api.search(
+            text="Python",
+            area="Москва",
+            schedule="flexible",
+            limit=1,
+            fetch=fake,
+            delay=0,
+        )
+        self.assertEqual(result["query"]["work_format"], "flexible")
 
 
 class MainTest(unittest.TestCase):

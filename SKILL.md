@@ -52,6 +52,8 @@ description: Поиск вакансий по параметрам — проф�
 
 API hh.ru может требовать токен приложения. Если скрипт вернул 403 — не обходи ограничение, а переключись на веб-поиск.
 
+У hh.ru нет отдельного фильтра «гибрид»: не передавай `schedule=hybrid`, ищи без этого фильтра и проверяй формат в объявлении. `flexible` — это гибкий график, а не гибрид.
+
 Если скилл загружен одним файлом (Claude Projects, Custom GPT, вставка в системный промпт) — работай по инструкциям ниже, а ссылки строй через обычный веб-поиск.
 
 ## 3. Формат ответа
@@ -116,6 +118,7 @@ python scripts/salary_report.py --input results.json --from 2026-10-01 --to 2026
 - **Claude Code (вручную):** скопируй `SKILL.md` в `~/.claude/skills/ai-job-finder-skill/` (или `.claude/skills/ai-job-finder-skill/` в проекте).
 - **Claude Projects (claude.ai):** загрузи `SKILL.md` в Project knowledge.
 - **OpenClaw / OpenClaw-совместимые:** помести папку `ai-job-finder-skill/` с `SKILL.md` в директорию скиллов агента (по умолчанию `~/.openclaw/skills/` или путь из конфигурации `skills.dir`).
+- **OpenCode:** поместите `SKILL.md` в `~/.config/opencode/skills/ai-job-finder-skill/` (Windows — `%USERPROFILE%\.config\opencode\skills\ai-job-finder-skill\`) и перезапустите сессию.
 - **Codex / GPT (ChatGPT):** вставь содержимое `SKILL.md` в системные инструкции — для Codex это `AGENTS.md` в корне проекта, для GPT — поле Instructions у Custom GPT.
 - **Kimi и другие агенты с поддержкой скиллов:** любая папка с `SKILL.md` в директории скиллов; агент без поддержки скиллов — просто вставь файл в системный промпт.
 

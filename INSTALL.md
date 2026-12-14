@@ -70,7 +70,31 @@ cp SKILL.md ~/.openclaw/skills/ai-job-finder-skill/
 
 Путь к скиллам можно изменить в конфиге агента (`skills.dir`). Перезапустите агента — скилл подхватится автоматически.
 
-### 5. Codex (OpenAI)
+### 5. OpenCode
+
+OpenCode читает скиллы из `~/.config/opencode/skills/` (Windows — `%USERPROFILE%\.config\opencode\skills\`).
+
+macOS / Linux:
+
+```bash
+mkdir -p ~/.config/opencode/skills/ai-job-finder-skill
+curl -fsSL https://raw.githubusercontent.com/kan1z0rofficial/ai-job-finder-skill/main/SKILL.md \
+  -o ~/.config/opencode/skills/ai-job-finder-skill/SKILL.md
+```
+
+Windows (PowerShell):
+
+```powershell
+$dir = "$env:USERPROFILE\.config\opencode\skills\ai-job-finder-skill"
+New-Item -ItemType Directory -Force $dir | Out-Null
+Invoke-WebRequest -UseBasicParsing `
+  -Uri "https://raw.githubusercontent.com/kan1z0rofficial/ai-job-finder-skill/main/SKILL.md" `
+  -OutFile "$dir\SKILL.md"
+```
+
+Перезапустите сессию OpenCode — скилл подхватится автоматически.
+
+### 6. Codex (OpenAI)
 
 Скопируйте содержимое `SKILL.md` в `AGENTS.md` в корне проекта:
 
@@ -80,19 +104,19 @@ cat SKILL.md >> AGENTS.md
 
 Codex прочитает инструкции при старте сессии в этом проекте.
 
-### 6. ChatGPT (Custom GPT)
+### 7. ChatGPT (Custom GPT)
 
 1. На chat.openai.com: **Explore GPTs → Create**.
 2. В поле **Instructions** вставьте содержимое `SKILL.md`.
 3. Включите **Web Search** — без него скилл не сможет искать вакансии.
 4. Сохраните GPT.
 
-### 7. Kimi и другие агенты
+### 8. Kimi и другие агенты
 
 - Если агент поддерживает скиллы — поместите `SKILL.md` в папку скиллов.
 - Если нет — вставьте содержимое `SKILL.md` в начало диалога или в системный промпт.
 
-### 8. Английская версия
+### 9. Английская версия
 
 Для международного рынка (LinkedIn, Indeed, Glassdoor) используйте `SKILL.en.md`:
 

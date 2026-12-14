@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/github/license/kan1z0rofficial/ai-job-finder-skill?style=flat-square)](LICENSE)
 [![Validate](https://github.com/kan1z0rofficial/ai-job-finder-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/kan1z0rofficial/ai-job-finder-skill/actions/workflows/validate.yml)
 
-Универсальный AI-скилл для поиска работы. Один файл `SKILL.md` — без зависимостей, API-ключей и установки пакетов. Работает в Claude Code, Claude Projects, ChatGPT, Codex, OpenClaw, Kimi и любых агентах, которые читают инструкции.
+Универсальный AI-скилл для поиска работы. Один файл `SKILL.md` — без зависимостей, API-ключей и установки пакетов. Работает в Claude Code, Claude Projects, ChatGPT, Codex, OpenCode, OpenClaw, Kimi и любых агентах, которые читают инструкции.
 
 Вы пишете агенту «ищу работу сварщиком в Тюмени, вахта» — получаете таблицу вакансий с зарплатами, опытом и источниками, а также медиану по выборке и дату поиска.
 
@@ -71,7 +71,7 @@ Invoke-WebRequest -UseBasicParsing `
 
 ### Остальные агенты
 
-Claude Projects, ChatGPT, Codex, OpenClaw, Kimi — пошагово в [INSTALL.md](INSTALL.md).
+Claude Projects, ChatGPT, Codex, OpenCode, OpenClaw, Kimi — пошагово в [INSTALL.md](INSTALL.md).
 
 ### Английская версия
 

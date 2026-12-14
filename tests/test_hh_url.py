@@ -57,6 +57,15 @@ class BuildParamsTest(unittest.TestCase):
         self.assertEqual(params["experience"], "between1And3")
         self.assertEqual(params["schedule"], "flyInFlyOut")
 
+    def test_flexible_is_not_hybrid(self):
+        params = hh_url.build_params(text="x", area="1", schedule="flexible")
+        self.assertEqual(params["schedule"], "flexible")
+        self.assertNotIn("hybrid", hh_url.SCHEDULE)
+
+    def test_hybrid_has_no_hh_filter(self):
+        params = hh_url.build_params(text="x", area="1", schedule="hybrid")
+        self.assertNotIn("schedule", params)
+
     def test_salary_enables_only_with_salary(self):
         params = hh_url.build_params(text="Python", area="1", salary=200000)
         self.assertEqual(params["salary"], "200000")

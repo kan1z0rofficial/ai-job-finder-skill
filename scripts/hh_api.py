@@ -32,10 +32,7 @@ import format_results  # noqa: E402
 import hh_url  # noqa: E402
 
 API_URL = "https://api.hh.ru/vacancies"
-USER_AGENT = (
-    "ai-job-finder-skill/1.2 "
-    "(+https://github.com/kan1z0rofficial/ai-job-finder-skill)"
-)
+USER_AGENT = hh_url.USER_AGENT
 
 EXPERIENCE_TO_SCHEMA = {
     "noExperience": "none",
@@ -47,7 +44,7 @@ EXPERIENCE_TO_SCHEMA = {
 SCHEDULE_TO_FORMAT = {
     "fullDay": "office",
     "remote": "remote",
-    "flexible": "hybrid",
+    "flexible": "flexible",
     "shift": "shift",
     "flyInFlyOut": "fly-in-fly-out",
 }
@@ -98,7 +95,7 @@ def build_params(
 
     if experience:
         params["experience"] = hh_url.EXPERIENCE.get(experience, experience)
-    if schedule:
+    if schedule and schedule not in hh_url.SCHEDULE_WITHOUT_FILTER:
         params["schedule"] = hh_url.SCHEDULE.get(schedule, schedule)
     if employment:
         params["employment"] = hh_url.EMPLOYMENT.get(employment, employment)
@@ -241,12 +238,14 @@ def search(
             time.sleep(delay)
 
     vacancies = [normalize_item(item) for item in collected[:limit]]
-    query = {        "profession": text,
+    query = {
+        "profession": text,
         "city": area,
         "work_format": {
             "office": "office",
             "remote": "remote",
             "hybrid": "hybrid",
+            "flexible": "flexible",
             "shift": "shift",
             "fly-in-fly-out": "fly-in-fly-out",
         }.get(schedule or "", "any"),
@@ -275,7 +274,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--limit", type=int, default=20, help="сколько вакансий получить (1–200)")
     parser.add_argument("--page", type=int, default=0, help="стартовая страница API (с 0)")
     parser.add_argument("--experience", choices=sorted(hh_url.EXPERIENCE))
-    parser.add_argument("--schedule", choices=sorted(hh_url.SCHEDULE))
+    parser.add_argument("--schedule", choices=sorted(set(hh_url.SCHEDULE) | hh_url.SCHEDULE_WITHOUT_FILTER))
     parser.add_argument("--employment", choices=sorted(hh_url.EMPLOYMENT))
     parser.add_argument("--salary", type=int, help="зарплата от, в рублях")
     parser.add_argument("--only-with-salary", action="store_true")

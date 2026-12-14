@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/kan1z0rofficial/ai-job-finder-skill?style=flat-square&label=release)](https://github.com/kan1z0rofficial/ai-job-finder-skill/releases)
 [![License](https://img.shields.io/github/license/kan1z0rofficial/ai-job-finder-skill?style=flat-square)](LICENSE)
 
-An AI-agent skill for job search. One `SKILL.md` file, no dependencies, no API keys. Works with Claude Code, Claude Projects, ChatGPT, Codex, OpenClaw, Kimi, and any agent that reads instructions.
+An AI-agent skill for job search. One `SKILL.md` file, no dependencies, no API keys. Works with Claude Code, Claude Projects, ChatGPT, Codex, OpenCode, OpenClaw, Kimi, and any agent that reads instructions.
 
 Ask your agent *"find me welding jobs in Tyumen, fly-in rotation"* and get a table of vacancies with salaries, experience requirements, sources, the median salary, and the search date.
 

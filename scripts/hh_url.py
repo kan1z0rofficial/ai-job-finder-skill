@@ -21,8 +21,9 @@ import urllib.parse
 import urllib.request
 
 AREAS_URL = "https://api.hh.ru/areas/113"
+VERSION = "1.4.0"
 USER_AGENT = (
-    "ai-job-finder-skill/1.0 "
+    f"ai-job-finder-skill/{VERSION} "
     "(+https://github.com/kan1z0rofficial/ai-job-finder-skill)"
 )
 
@@ -118,10 +119,14 @@ EXPERIENCE = {
 SCHEDULE = {
     "office": "fullDay",
     "remote": "remote",
-    "hybrid": "flexible",
+    "flexible": "flexible",
     "shift": "shift",
     "fly-in-fly-out": "flyInFlyOut",
 }
+
+# У hh.ru нет отдельного значения schedule для гибридного формата.
+# Такой запрос идёт без фильтра schedule, а формат проверяется в объявлении.
+SCHEDULE_WITHOUT_FILTER = {"hybrid"}
 
 EMPLOYMENT = {
     "full": "full",
@@ -259,7 +264,7 @@ def build_params(
 
     if experience:
         params["experience"] = EXPERIENCE.get(experience, experience)
-    if schedule:
+    if schedule and schedule not in SCHEDULE_WITHOUT_FILTER:
         params["schedule"] = SCHEDULE.get(schedule, schedule)
     if employment:
         params["employment"] = EMPLOYMENT.get(employment, employment)
@@ -287,7 +292,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--text", help="поисковый запрос, например «сварщик»")
     parser.add_argument("--area", default="113", help="город или area-id (по умолчанию 113 — Россия)")
     parser.add_argument("--experience", choices=sorted(EXPERIENCE), help="опыт работы")
-    parser.add_argument("--schedule", choices=sorted(SCHEDULE), help="формат работы")
+    parser.add_argument("--schedule", choices=sorted(set(SCHEDULE) | SCHEDULE_WITHOUT_FILTER), help="формат работы")
     parser.add_argument("--employment", choices=sorted(EMPLOYMENT), help="тип занятости")
     parser.add_argument("--salary", type=int, help="зарплата от, в рублях")
     parser.add_argument("--only-with-salary", action="store_true", help="только вакансии с зарплатой")

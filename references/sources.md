@@ -18,6 +18,8 @@ https://hh.ru/search/vacancy?text=...&area=...&experience=...&schedule=...
 | `area` | id региона | `1` — Москва, `113` — вся Россия |
 | `experience` | `noExperience`, `between1And3`, `between3And6`, `moreThan6` | `between1And3` |
 | `schedule` | `fullDay`, `shift`, `flexible`, `remote`, `flyInFlyOut` | `remote` |
+
+`flexible` — гибкий график, а не гибрид. У hh.ru нет отдельного фильтра «гибрид»: для гибридного формата не передавайте `schedule`, а проверяйте формат в самом объявлении.
 | `employment` | `full`, `part`, `project`, `probation`, `volunteer` | `full` |
 | `salary` | минимальная зарплата, число | `200000` |
 | `currency_code` | валюта зарплаты | `RUR` |
@@ -68,7 +70,7 @@ https://hh.ru/search/vacancy?text=...&area=...&experience=...&schedule=...
 
 ```text
 GET https://api.hh.ru/vacancies?text=сварщик&area=95&per_page=20&page=0
-User-Agent: ai-job-finder-skill/1.2 (contact)
+User-Agent: ai-job-finder-skill/1.4.0 (contact)
 ```
 
 Параметры совпадают с сайтом: `text`, `area`, `experience`, `schedule`, `employment`, `salary`, `currency`, `only_with_salary`, `order_by`, `search_field`, `per_page` (до 100), `page` (с 0).
@@ -93,7 +95,7 @@ User-Agent: ai-job-finder-skill/1.2 (contact)
 | `salary.currency` | `currency` |
 | `salary.gross` | `gross` |
 | `experience.id` | `experience` (`noExperience` → `none`, `between1And3` → `1-3`, и т.д.) |
-| `schedule.id` | `work_format` |
+| `schedule.id` | `work_format` (`fullDay` → `office`, `remote` → `remote`, `flexible` → `flexible`, `shift` → `shift`, `flyInFlyOut` → `fly-in-fly-out`) |
 | `alternate_url` | `url` |
 | `published_at` | `published_at` (дата без времени) |
 

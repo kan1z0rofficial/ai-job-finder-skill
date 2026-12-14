@@ -86,6 +86,54 @@ class FormatTest(unittest.TestCase):
         self.assertIn("Итог: найдено 3", text)
         self.assertIn("дата поиска 2026-11-10", text)
 
+    def test_markdown_uses_vacancy_currency(self):
+        vacancies = [
+            {
+                "title": "Developer",
+                "company": "Example",
+                "source": "LinkedIn",
+                "salary_from": 100,
+                "salary_to": 200,
+                "currency": "USD",
+            }
+        ]
+        summary = format_results.summarize(vacancies)
+        text = format_results.to_markdown(vacancies, summary, {"date": "2026-12-14"})
+        self.assertIn("| 1 | Developer | Example | 100 – 200 $", text)
+        self.assertIn("медиана — 150 $", text)
+        self.assertNotIn("₽", text)
+
+    def test_markdown_uses_kzt_symbol(self):
+        vacancies = [
+            {
+                "title": "Инженер",
+                "company": "Example",
+                "source": "hh.ru",
+                "salary_from": 200000,
+                "currency": "KZT",
+            }
+        ]
+        summary = format_results.summarize(vacancies)
+        text = format_results.to_markdown(vacancies, summary, {"date": "2026-12-14"})
+        self.assertIn("медиана — 200 000 ₸", text)
+
+    def test_markdown_does_not_mix_currencies_in_median(self):
+        vacancies = [
+            {"title": "A", "company": "A", "source": "hh.ru", "salary_from": 100, "currency": "RUR"},
+            {"title": "B", "company": "B", "source": "LinkedIn", "salary_from": 100, "currency": "USD"},
+        ]
+        summary = format_results.summarize(vacancies)
+        text = format_results.to_markdown(vacancies, summary, {"date": "2026-12-14"})
+        self.assertIn("медиана не рассчитана: валюты смешаны", text)
+        self.assertNotIn("медиана —", text)
+
+    def test_dominant_currency_counts_only_salaries(self):
+        vacancies = [
+            {"salary_from": 100, "currency": "USD"},
+            {"title": "без зарплаты", "company": "X", "source": "hh.ru", "currency": "RUR"},
+        ]
+        self.assertEqual(format_results.dominant_currency(vacancies), "USD")
+
     def test_csv_columns_and_values(self):
         text = format_results.to_csv(SAMPLE["vacancies"])
         rows = list(csv.DictReader(io.StringIO(text)))

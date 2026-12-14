@@ -44,10 +44,14 @@ If the repository files are available, use:
 
 - `references/sources-intl.md` — URL parameters and rules for LinkedIn, Indeed, Glassdoor, and hh.ru;
 - `references/output.md` — JSON/CSV schema;
+- `scripts/hh_url.py` — build a correct hh.ru search URL;
+- `scripts/hh_api.py` — official hh.ru API search (token via `HH_ACCESS_TOKEN`);
 - `scripts/format_results.py` — convert results to CSV or Markdown;
 - `scripts/salary_report.py` — salary report with median and percentiles.
 
 If the skill was loaded as a single file (Claude Projects, Custom GPT, system prompt), follow the instructions below and use ordinary web search.
+
+On hh.ru, `flexible` means a flexible schedule, not hybrid. There is no separate hybrid filter: search without `schedule` and check the work format in the listing itself.
 
 LinkedIn and Indeed may require a login or show a CAPTCHA. Do not bypass either; report the limitation and try another source.
 
@@ -113,6 +117,7 @@ State the sample size, how many vacancies had a salary, the median, the 25th/75t
 - **Claude Code:** save this file as `~/.claude/skills/ai-job-finder-en/SKILL.md` (or `.claude/skills/ai-job-finder-en/SKILL.md` in a project).
 - **Claude Projects (claude.ai):** upload this file to Project knowledge.
 - **OpenClaw:** put the `ai-job-finder-en/` folder with `SKILL.md` into the agent's skills directory.
+- **OpenCode:** put `SKILL.md` into `~/.config/opencode/skills/ai-job-finder-en/` (Windows: `%USERPROFILE%\.config\opencode\skills\ai-job-finder-en\`) and restart the session.
 - **Codex / ChatGPT:** paste the contents into `AGENTS.md` (Codex) or the Custom GPT Instructions field.
 - **Kimi and other agents:** any skills folder with `SKILL.md`, or paste into the system prompt.
 

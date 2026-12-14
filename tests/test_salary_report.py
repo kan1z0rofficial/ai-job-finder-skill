@@ -143,6 +143,18 @@ class ReportTest(unittest.TestCase):
         self.assertIn("## По городам", text)
         self.assertIn("Медиана считается по серединам вилок", text)
 
+    def test_small_sample_warning(self):
+        small = salary_report.build_report({"vacancies": VACANCIES[:2]}, currency="RUR")
+        self.assertTrue(small["small_sample"])
+        self.assertEqual(small["min_reliable_sample"], 10)
+        self.assertIn("меньше 10", salary_report.to_markdown(small))
+
+    def test_reliable_sample_has_no_warning(self):
+        many = [dict(VACANCIES[0], title=f"A{i}") for i in range(10)]
+        report = salary_report.build_report({"vacancies": many}, currency="RUR")
+        self.assertFalse(report["small_sample"])
+        self.assertNotIn("меньше 10", salary_report.to_markdown(report))
+
     def test_csv(self):
         text = salary_report.to_csv(self.report)
         rows = list(csv.DictReader(io.StringIO(text)))
