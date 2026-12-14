@@ -70,7 +70,7 @@ https://hh.ru/search/vacancy?text=...&area=...&experience=...&schedule=...
 
 ```text
 GET https://api.hh.ru/vacancies?text=сварщик&area=95&per_page=20&page=0
-User-Agent: ai-job-finder-skill/1.4.0 (contact)
+User-Agent: ai-job-finder-skill/1.4.1 (contact)
 ```
 
 Параметры совпадают с сайтом: `text`, `area`, `experience`, `schedule`, `employment`, `salary`, `currency`, `only_with_salary`, `order_by`, `search_field`, `per_page` (до 100), `page` (с 0).

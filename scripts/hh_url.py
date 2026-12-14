@@ -21,7 +21,7 @@ import urllib.parse
 import urllib.request
 
 AREAS_URL = "https://api.hh.ru/areas/113"
-VERSION = "1.4.0"
+VERSION = "1.4.1"
 USER_AGENT = (
     f"ai-job-finder-skill/{VERSION} "
     "(+https://github.com/kan1z0rofficial/ai-job-finder-skill)"
